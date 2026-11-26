@@ -50,8 +50,8 @@ function getFunctionBody(func) {
  *  ]) => [0, 1, 2]
  *
  */
-function getArgumentsCount(/* funcs */) {
-  throw new Error('Not implemented');
+function getArgumentsCount(funcs) {
+  return funcs.map((func) => func.length);
 }
 
 /**
@@ -137,8 +137,13 @@ function memoize(func) {
  * }, 2);
  * retryer() => 2
  */
-function retry(/* func, attempts */) {
-  throw new Error('Not implemented');
+function retry(func, attempts) {
+  try {
+    func();
+  } catch (err) {
+    if (attempts > 0) return retry(func, attempts - 1);
+  }
+  return func;
 }
 
 /**
@@ -164,8 +169,14 @@ function retry(/* func, attempts */) {
  * cos(3.141592653589793) ends
  *
  */
-function logger(/* func, logFunc */) {
-  throw new Error('Not implemented');
+function logger(func, logFunc) {
+  return (...args) => {
+    const funcLog = `${func.name}(${JSON.stringify(args).slice(1, -1)})`;
+    logFunc(`${funcLog} starts`);
+    const res = func(...args);
+    logFunc(`${funcLog} ends`);
+    return res;
+  };
 }
 
 /**
